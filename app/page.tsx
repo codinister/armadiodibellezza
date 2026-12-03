@@ -69,7 +69,7 @@ export default function Home() {
         </a>
       </header>
 
-      <section id="home" className="hero-wash relative flex min-h-[620px] items-center sm:min-h-[690px]">
+      <section id="home" className="hero-wash relative flex min-h-155 items-center sm:min-h-172.5">
         <div className="mx-auto w-full max-w-7xl px-6 py-24 lg:px-10">
           <div className="max-w-2xl text-white">
             <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.32em] text-[#f0cbd4] sm:text-xs">
@@ -133,8 +133,8 @@ export default function Home() {
         <div className="grid gap-5 md:grid-cols-3">
           {collections.map((item) => (
             <a key={item.number} href={whatsapp} target="_blank" rel="noreferrer" className="group">
-              <div className={`relative h-[390px] overflow-hidden bg-cover bg-center sm:h-[440px] ${item.className}`}>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent transition group-hover:from-black/75" />
+              <div className={`relative h-97.5 overflow-hidden bg-cover bg-center sm:h-110 ${item.className}`}>
+                <div className="absolute inset-0 bg-linear-to-t from-black/65 via-black/5 to-transparent transition group-hover:from-black/75" />
                 <span className="absolute left-6 top-6 text-xs tracking-[.2em] text-white/80">{item.number} / 03</span>
                 <div className="absolute bottom-7 left-7 right-7 text-white">
                   <h3 className="font-serif text-3xl">{item.title}</h3>
@@ -151,8 +151,8 @@ export default function Home() {
 
       <section id="about" className="bg-[#eee2dd]">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 lg:px-10 lg:py-28">
-          <div className="relative mx-auto w-full max-w-[520px]">
-            <div className="aspect-[4/5] bg-[url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=85')] bg-cover bg-center" />
+          <div className="relative mx-auto w-full max-w-130">
+            <div className="aspect-4/5 bg-[url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=85')] bg-cover bg-center" />
             <div className="absolute -bottom-5 -right-3 border border-[#a94f68]/50 bg-[#fbf7f4] px-6 py-5 sm:-right-5">
               <p className="font-serif text-2xl italic text-[#a94f68]">Feel beautiful.</p>
               <p className="mt-1 text-[9px] uppercase tracking-[.2em] text-[#786b6e]">Every single day</p>
