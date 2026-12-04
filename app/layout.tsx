@@ -1,10 +1,14 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata } from 'next';
+import './globals.css';
+import Header from '@/components/nav/Header';
+import Footer from '@/components/footer/Footer';
+import Announcement from '@/components/nav/Announcement';
+import Nav from '@/components/nav/Nav';
 
 export const metadata: Metadata = {
-  title: "Armadio DiBellezza | Beauty, Hair & Fashion",
+  title: 'ARMADIO DI BELLEZZA | Feel beautiful, every day',
   description:
-    "Discover beautiful human hair wigs, hair blends, ladies' tops and accessories at Armadio DiBellezza in Accra, Ghana.",
+    'Discover beautiful lingerie, intimate essentials, ladies tops and accessories.',
 };
 
 export default function RootLayout({
@@ -12,7 +16,13 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <main>
+          <Nav />
+          {children}
+          <Footer />
+        </main>
+      </body>
     </html>
   );
 }

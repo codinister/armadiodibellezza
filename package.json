@@ -1,6 +1,6 @@
 {
-  "name": "armadio-dibellezza",
-  "version": "1.0.0",
+  "name": "armadiodibellezza",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -9,19 +9,49 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@base-ui/react": "^1.8.0",
+    "@radix-ui/react-dialog": "^1.3.1",
+    "@sanity/vision": "^6.15.0",
+    "@sentry/nextjs": "^10.75.0",
+    "@tanstack/react-query": "^5.103.1",
+    "@vercel/analytics": "^2.0.1",
+    "axios": "^1.20.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.3.0",
+    "get-youtube-id": "^1.0.1",
+    "lucide-react": "^1.47.0",
+    "motion": "^13.4.0",
     "next": "16.3.5",
+    "next-sanity": "^13.3.4",
+    "radix-ui": "^1.8.1",
     "react": "19.2.8",
+    "react-alice-carousel": "^2.9.1",
     "react-dom": "19.2.8",
-    "react-icons": "^5.7.0"
+    "react-email": "^6.9.5",
+    "react-hook-form": "^7.88.0",
+    "react-icons": "^5.7.0",
+    "react-slideshow-image": "^4.4.0",
+    "react-youtube": "^10.1.0",
+    "resend": "^6.28.1",
+    "sanity": "^6.15.0",
+    "sass": "^1.104.1",
+    "shadcn": "^4.21.0",
+    "styled-components": "^6.5.3",
+    "swipe-js-iso": "^2.1.5",
+    "tailwind-merge": "^3.7.3",
+    "tw-animate-css": "^1.4.0",
+    "validator": "^13.15.35",
+    "zod": "^4.6.5",
+    "zod-validation-error": "^5.0.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.17",
-    "@types/node": "^22.19.1",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.5.6",
-    "tailwindcss": "^4.1.17",
-    "typescript": "^5.9.3"
+    "eslint-config-next": "16.3.5",
+    "tailwindcss": "^4",
+    "typescript": "^5"
   }
 }

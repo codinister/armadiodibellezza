@@ -1,33 +1,25 @@
-# Armadio DiBellezza — Coming Soon Landing Page
+# Armadio di Bellezza — storefront concept
 
-A responsive Next.js App Router landing page for Armadio DiBellezza, an Accra-based ladies' beauty and fashion business.
+A responsive fashion and intimate-apparel storefront inspired by the supplied one-page website reference.
 
 ## Stack
-- Next.js 15 (App Router)
-- React 19 + TypeScript
-- Tailwind CSS v4
-- React Icons
+- Next.js 16.3.5
+- React / React DOM 19.2.8
+- React Icons 5.7
+- TypeScript
+- Tailwind CSS 4 (PostCSS integration) with custom responsive CSS
 
-## Getting started
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open http://localhost:3000.
 
-## Production build
-
-```bash
-npm run build
-npm start
-```
-
-## Customization
-- Update the business phone number and WhatsApp link in `app/page.tsx`.
-- Replace the Unsplash image URLs in `app/globals.css` and `app/page.tsx` with your own product photography before launch.
-- Replace the generic Instagram and Facebook profile links in the footer with the business's actual social media URLs.
-- Edit page title and description in `app/layout.tsx`.
-
-The WhatsApp contact link currently opens a chat to **+233 242 509 683**.
+## Notes
+- Product imagery is loaded from Unsplash over the internet.
+- Product cards have working add-to-bag counters and wishlist toggles.
+- The mobile navigation and newsletter success state are interactive.
+- Search, account and checkout are visual entry points only; connect them to your preferred commerce backend to enable full shopping functionality.
