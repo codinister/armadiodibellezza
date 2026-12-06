@@ -9,6 +9,8 @@ import Link from 'next/link';
 import Search from './Search';
 import Bag from './Bag';
 import Brand from './Brand';
+import Links from './Links';
+import ContactNumber from './ContactNumber';
 
 const MobileNav = () => {
   const [open, setOpen] = useState(false);
@@ -31,18 +33,12 @@ const MobileNav = () => {
             </div>
           </SheetTrigger>
           <SheetContent side="left" className="w-80 bg-white">
-            <div>
-              <ul className="p-6">
-                <li className="flex justify-left mb-40">
-                  <Brand />
-                </li>
-                <li className="mb-10">
-                  <Link href="/">Home</Link>
-                </li>
-                <li>
-                  <Link href="/">Shop</Link>
-                </li>
-              </ul>
+            <div className="p-6">
+              <Brand />
+              <div className="mt-10 mb-20">
+                <ContactNumber />
+              </div>
+           <Links />
             </div>
           </SheetContent>
         </Sheet>

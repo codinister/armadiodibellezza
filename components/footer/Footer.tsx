@@ -15,7 +15,7 @@ const Footer = () => {
           </a>
           <p>
             Beautiful things for the woman you are. Discover thoughtfully chosen
-            lingerie, ladies' fashion and everyday essentials.
+            lingerie, ladies&apos; fashion and everyday essentials.
           </p>
           <div className="social-links">
             <a href="#instagram" aria-label="Instagram">
@@ -29,22 +29,17 @@ const Footer = () => {
             </a>
           </div>
         </div>
+
+        
         <div className="footer-column">
-          <h3>MY ACCOUNT</h3>
-          <a href="#account">My account</a>
-          <a href="#orders">Order tracking</a>
-          <a href="#wishlist">My wishlist</a>
-          <a href="#cart">Shopping bag</a>
-        </div>
-        <div className="footer-column">
-          <h3>INFORMATION</h3>
+          <h3 className="font-bold">INFORMATION</h3>
           <a href="#about">About us</a>
           <a href="#delivery">Delivery information</a>
           <a href="#privacy">Privacy policy</a>
           <a href="#terms">Terms & conditions</a>
         </div>
         <div className="footer-column">
-          <h3>OUR SERVICES</h3>
+          <h3 className="font-bold">OUR SERVICES</h3>
           <a href="#contact">Contact us</a>
           <a href="#faq">FAQs</a>
           <a href="#returns">Returns & exchanges</a>

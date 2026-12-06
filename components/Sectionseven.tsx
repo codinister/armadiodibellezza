@@ -8,7 +8,7 @@ const Sectionseven = () => {
           <p className="eyebrow">KIND WORDS, FROM YOU</p>
           <h2>
             “The pieces are beautiful, the quality is lovely, and every order
-            feels like a gift to myself. I couldn't be happier.”
+            feels like a gift to myself. I couldn&apos;t be happier.”
           </h2>
           <div className="testimonial-avatar">A</div>
           <strong>AMA O.</strong>

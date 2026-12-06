@@ -13,6 +13,8 @@ import {
 import Bag from './Bag';
 import Search from './Search';
 import Brand from './Brand';
+import Links from './Links';
+import ContactNumber from './ContactNumber';
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -21,14 +23,10 @@ const Header = () => {
     <header className="site-header">
       <Brand />
       <nav className={menuOpen ? 'main-nav nav-open' : 'main-nav'}>
-        <Link className="active" href="/">
-          HOME
-        </Link>
-        <Link href="#" onClick={() => setMenuOpen(false)}>
-          SHOP <FiChevronDown />
-        </Link>
+        <Links />
       </nav>
       <div className="header-actions">
+        <ContactNumber />
         <Search />
         <Bag />
       </div>
