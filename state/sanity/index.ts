@@ -9,8 +9,10 @@ import size from './documents/size';
 import product from './objects/product';
 import settings from './documents/settings';
 import slider from './documents/slider';
+import delivery from './documents/delivery';
+import sales from './documents/sales';
 
-export default [
+const schemas =  [
   size,
   colour,
   clotheCategory,
@@ -21,5 +23,9 @@ export default [
   featured,
   newarrival,
   settings, 
-  slider
+  slider, 
+  delivery, 
+  sales
 ];
+
+export default schemas

@@ -9,6 +9,7 @@ export default defineType({
       name: 'cat_name',
       title: 'Cat Name',
       type: 'string',
+      validation: Rule => Rule.required().error('Cat name required1')
     }),
   ],
 });

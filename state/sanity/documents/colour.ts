@@ -9,6 +9,7 @@ export default defineType({
       name: 'colour_name',
       title: 'Colour Name',
       type: 'string',
+      validation: Rule => Rule.required().error('Colour field required!')
     }),
     defineField({
       name: 'hex',

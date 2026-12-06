@@ -47,6 +47,13 @@ export default defineType({
     }),
 
     defineField({
+      name: 'stock',
+      type: 'number',
+      validation: (Rule) => Rule.required().error('Stock field required!'),
+      title: 'Available Stock',
+    }),
+
+    defineField({
       name: 'size',
       title: 'Size',
       validation: (Rule) => Rule.required().error('Size field required!'),
