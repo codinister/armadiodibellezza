@@ -1,4 +1,4 @@
-import { sliderTypes } from '../types/sliderTypes';
+import type { sliderTypes } from '../../types/sliderTypes';
 
 class Slider {
   private readonly sld_id: string;

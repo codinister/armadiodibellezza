@@ -91,5 +91,10 @@ export default defineType({
         },
       ],
     }),
+    defineField({
+      name: 'desc',
+      type: 'text',
+      title: 'Description',
+    }),
   ],
 });

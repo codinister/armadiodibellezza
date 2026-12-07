@@ -58,7 +58,12 @@ const Footer = () => {
         </div>
       </div>
 
-      <a href="https://wa.me/233242509683?text=Hello" target="_blank"  rel="noreferrer" className="fixed right-0 top-[50%] text-6xl z-50 group">
+      <a
+        href="https://wa.me/233242509683?text=Hello"
+        target="_blank"
+        rel="noreferrer"
+        className="fixed right-0 top-[50%] text-6xl z-50 group"
+      >
         <RiWhatsappFill className=" text-green-500 transform group-hover:scale-120 transition-all duration-300 ease-in" />
       </a>
     </footer>

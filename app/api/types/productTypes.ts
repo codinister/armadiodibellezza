@@ -1,5 +1,4 @@
 export type productTypes = {
-  prod_id: string;
   prod_name: string;
   prod_price: string;
   thumbnail: string;
@@ -7,6 +6,5 @@ export type productTypes = {
   size: string;
   colour: string;
   stock: string;
-  cat: string;
-  date: Date
+  desc: string;
 };

@@ -11,6 +11,7 @@ import settings from './documents/settings';
 import slider from './documents/slider';
 import delivery from './documents/delivery';
 import sales from './documents/sales';
+import itemlist from './objects/itemlist';
 
 const schemas =  [
   size,
@@ -23,6 +24,7 @@ const schemas =  [
   featured,
   newarrival,
   settings, 
+  itemlist,
   slider, 
   delivery, 
   sales

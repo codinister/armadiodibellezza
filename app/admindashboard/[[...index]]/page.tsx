@@ -4,7 +4,7 @@ import {NextStudio } from 'next-sanity/studio'
 import clientConfig from '@/state/sanity/clientConfig'
 const AdminDashboard = () => {
   return (
-    <div className="mt-25">
+    <div className="mt-50">
     <NextStudio config={clientConfig} />
     </div>
   )

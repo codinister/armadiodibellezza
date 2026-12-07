@@ -1,18 +1,23 @@
-import { productTypes } from '../types/productTypes';
-import { salesTypes } from '../types/salesTypes';
+import type { productTypes } from '../../types/productTypes';
+import type { itemlistTypes, salesTypes } from '../../types/salesTypes';
 
 class Sales {
   private readonly s_id: string;
-  private items: productTypes[];
+  private readonly order_id: string;
+  private items: itemlistTypes[];
   private date: Date;
   private cust_phone: string;
   private cust_name: string;
   private cust_location: string;
   private cust_email: string;
   private cust_delivery: string;
+  private delivery_cost: string;
+  private total: string;
+  private status: string;
 
   constructor(val: salesTypes) {
     this.s_id = val.s_id;
+    this.order_id = val.order_id;
     this.items = val.items;
     this.date = val.date;
     this.cust_phone = val.cust_phone;
@@ -21,10 +26,17 @@ class Sales {
     this.cust_email = val.cust_email;
     this.cust_delivery = val.cust_delivery;
     this.date = val.date;
+    this.delivery_cost = val.delivery_cost;
+    this.status = val.status;
+    this.total = val.total;
   }
 
   getId() {
     return this.s_id;
+  }
+
+  getOrderId() {
+    return this.order_id;
   }
 
   getItems() {
@@ -55,9 +67,21 @@ class Sales {
     return this.cust_delivery;
   }
 
+  getDeliveryCost() {
+    return this.delivery_cost;
+  }
+
+  getTotal() {
+    return this.total;
+  }
+
+  getStatus() {
+    return this.status;
+  }
+
   //Update Sales
 
-  updateItems(val: productTypes[]) {
+  updateItems(val:  itemlistTypes[]) {
     this.items = val;
   }
 
@@ -83,6 +107,18 @@ class Sales {
 
   updateDelivery(val: string) {
     this.cust_delivery = val;
+  }
+
+  updateDeliveryCost(val: string) {
+    this.delivery_cost = val;
+  }
+
+  updateTotal(val: string) {
+    this.total = val;
+  }
+
+  updateStatus(val: string) {
+    this.status = val;
   }
 }
 

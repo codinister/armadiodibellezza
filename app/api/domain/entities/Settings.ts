@@ -1,4 +1,4 @@
-import { settingTypes } from '../types/settingTypes';
+import type { settingTypes } from '../../types/settingTypes';
 
 class Settings {
   private readonly sett_id: string;

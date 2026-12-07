@@ -1,4 +1,4 @@
-import { sizeTypes } from '../types/sizeTypes';
+import type { sizeTypes } from '../../types/sizeTypes';
 
 class Size {
   private readonly sz_id: string;

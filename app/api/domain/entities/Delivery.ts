@@ -1,4 +1,4 @@
-import { deliveryTypes } from '../types/deliveryTypes';
+import type { deliveryTypes } from '../../types/deliveryTypes';
 
 class Delivery {
   private readonly d_id: string;

@@ -4,6 +4,6 @@ const key = process.env.SANITY_SERVER_ID || ''
 export default createClient({
     dataset: 'production', 
     projectId: key,
-    apiVersion: '11-06-2026', 
+    apiVersion: '2026-06-11', 
     useCdn: true
 })

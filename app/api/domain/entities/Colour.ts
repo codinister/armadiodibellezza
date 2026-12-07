@@ -1,4 +1,4 @@
-import { colourTypes } from '../types/colourTypes';
+import type { colourTypes } from '../../types/colourTypes';
 
 class Colour {
   private readonly col_id: string;
