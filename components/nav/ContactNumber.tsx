@@ -7,7 +7,7 @@ const ContactNumber = () => {
   return (
     <div className="flex gap-2 items-center">
       <CiPhone /> 
-      <h1 className=" font-bold text-black/50">+233 550 672 643</h1>
+      <h1 className=" font-bold text-black/50">+233 24 250 9683</h1>
       </div>
   )
 }

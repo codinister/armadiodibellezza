@@ -35,7 +35,7 @@ const slideImages = [
 const Slideshow = () => {
   return (
     <div className="slide-container">
-      <Fade duration={4000} indicators={false} arrows={false}>
+      <Fade duration={4000} pauseOnHover={false} indicators={false} arrows={false}>
         {slideImages.map((slideImage, index) => (
           <div key={index}>
             <div
