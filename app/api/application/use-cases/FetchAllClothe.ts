@@ -4,7 +4,7 @@ class FetchAllClothe {
   constructor(private data: DataFetchingRepository) {}
 
   async execute() {
-    const result = await this.data.fetchAllClothe();
+    const result = await this.data.fetchProduct('clothe');
 
     return result
   }

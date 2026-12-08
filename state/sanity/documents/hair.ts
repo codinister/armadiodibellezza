@@ -6,30 +6,15 @@ export default defineType({
   type: 'document',
   fields: [
     defineField({
-      name: 'hair_prod',
-      title: 'ADD PRODUCT DETAILS',
+      name: 'prod',
+      title: 'ADD HAIR PRODUCT',
       type: 'product',
-    }),
-
-    defineField({
-      name: 'haircat',
-      title: 'Category',
-      type: 'reference',
-      validation: (Rule) => Rule.required().error('Category field required!'),
-      to: [
-        {
-          type: 'hair_cat',
-          options: {
-            disableNew: true,
-          },
-        },
-      ],
     }),
   ],
   preview: {
     select: {
-      media: 'hair_prod.thumbnail',
-      title: 'hair_prod.prod_name',
+      media: 'prod.thumbnail',
+      title: 'prod.prod_name',
     },
   },
 });

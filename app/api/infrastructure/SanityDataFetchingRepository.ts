@@ -3,23 +3,31 @@ import serverConfig from '@/state/sanity/serverConfig';
 import { DataFetchingRepository } from '../application/ports';
 import Colour from '../domain/entities/Colour';
 import Delivery from '../domain/entities/Delivery';
-import NewArrival from '../domain/entities/NewArrival';
-import Hair from '../domain/entities/Hair';
-import Featured from '../domain/entities/Featured';
-import Clothe from '../domain/entities/Clothe';
 import Sales from '../domain/entities/Sales';
 import Settings from '../domain/entities/Settings';
 import Size from '../domain/entities/Size';
 import Slider from '../domain/entities/Slider';
 import { colourTypes } from '../types/colourTypes';
 import { deliveryTypes } from '../types/deliveryTypes';
-import { clotheTypes } from '../types/clotheTypes';
-import { featuredTypes } from '../types/featuredTypes';
-import { hairTypes } from '../types/hairTypes';
-import { newArrivalTypes } from '../types/newArrivalTypes';
 import { salesTypes } from '../types/salesTypes';
 import { sizeTypes } from '../types/sizeTypes';
 import { sliderTypes } from '../types/sliderTypes';
+import { pageTypes } from '../types/pageTypes';
+import Product from '../domain/entities/Product';
+import { productTypes } from '../types/productTypes';
+
+const PRODUCT_QUERY = groq`*[_type == $prod]{
+        'prod_id': _id,
+          ...prod{
+          ..., 
+          'cat': cat->cat_name,
+          'colour': colour[]->colour_name,
+          'size': size[]->size_name,
+          'thumbnail': thumbnail.asset->url, 
+          'gallery': gallery[].asset->url
+          }
+      }
+    `;
 
 class SanityDataFetchingRepository implements DataFetchingRepository {
   async fetchAllColour(): Promise<Colour> {
@@ -52,92 +60,6 @@ class SanityDataFetchingRepository implements DataFetchingRepository {
 
     return result.map((v: deliveryTypes) => {
       return new Delivery(v);
-    });
-  }
-
-  async fetchAllClothe(): Promise<Clothe> {
-    const query = groq`*[_type == "clothe"] {
-        'clth_id': _id,
-        'clothecat': clothecat->cat_name,
-        'clothe_prod': clothe_prod{
-        ..., 
-        'colour': colour[]->colour_name,
-        'size': size[]->size_name,
-        'thumbnail': thumbnail.asset->url, 
-        'gallery': gallery[]{ 'image': image.asset->url }
-        }
-
-        
-      }
-    `;
-
-    const result = await serverConfig.fetch(query);
-
-    return result.map((v: clotheTypes) => {
-      return new Clothe(v);
-    });
-  }
-
-  async fetchAllFeatured(): Promise<Featured> {
-    const query = groq`
-      *[_type == "featured"] {
-        'feat_id': _id,
-        'featured_prod': featured_prod{
-       ..., 
-        'colour': colour[]->colour_name,
-        'size': size[]->size_name,
-        'thumbnail': thumbnail.asset->url, 
-        'gallery': gallery[]{ 'image': image.asset->url }
-        }
-      }
-    `;
-
-    const result = await serverConfig.fetch(query);
-    return result.map((v: featuredTypes) => {
-      return new Featured(v);
-    });
-  }
-
-  async fetchAllHair(): Promise<Hair> {
-    const query = groq`
-*[_type == "hair"] {
-        'h_id': _id,
-        'haircat': haircat->cat_name,
-        'hair_prod':hair_prod{
-         ..., 
-        'colour': colour[]->colour_name,
-        'size': size[]->size_name,
-        'thumbnail': thumbnail.asset->url, 
-        'gallery': gallery[]{ 'image': image.asset->url }
-        }
-      }
-    `;
-
-    const result = await serverConfig.fetch(query);
-
-    return result.map((v: hairTypes) => {
-      return new Hair(v);
-    });
-  }
-
-  async fetchAllNewArrival(): Promise<NewArrival> {
-    const query = groq`
-      *[_type == "new_arrival"] {
-        'na_id': _id,
-        'newarrival_prod': newarrival_prod{
-      ..., 
-        'colour': colour[]->colour_name,
-        'size': size[]->size_name,
-        'thumbnail': thumbnail.asset->url, 
-        'gallery': gallery[]{ 'image': image.asset->url }
-        }
-      }
-    `;
-
-    const result = await serverConfig.fetch(query);
-
-    return result.map((v: newArrivalTypes) => {
-      return new NewArrival(v);
     });
   }
 
@@ -186,6 +108,13 @@ class SanityDataFetchingRepository implements DataFetchingRepository {
     });
   }
 
+  async fetchAllPages(): Promise<pageTypes> {
+    const query = groq`*[_type == "pages"]`;
+
+    const result = await serverConfig.fetch(query);
+    return result;
+  }
+
   async fetchAllSlider(): Promise<Slider> {
     const query = groq`
       *[_type == "slider"] {
@@ -199,6 +128,55 @@ class SanityDataFetchingRepository implements DataFetchingRepository {
 
     return result.map((v: sliderTypes) => {
       return new Slider(v);
+    });
+  }
+
+  async fetchItem(id: string): Promise<Product> {
+    const ITEM_QUERY = groq`*[_id  == $id]{
+        'prod_id': _id,
+        ...prod{
+        ..., 
+        'cat': cat->cat_name,
+        'colour': colour[]->colour_name,
+        'size': size[]->size_name,
+        'thumbnail': thumbnail.asset->url, 
+         'gallery': gallery[].asset->url
+        }
+      }
+    `;
+
+    const [result] = await serverConfig.fetch(ITEM_QUERY, { id });
+
+    return new Product(result);
+  }
+
+  async fetchAllProducts(): Promise<Product> {
+    const ALL_PRODUCTS_QUERY = groq`*[_type in ['hair','clothe','featured','newarrival']]{
+        'prod_id': _id,
+        ...prod{
+         ..., 
+        'cat': cat->cat_name,
+        'colour': colour[]->colour_name,
+        'size': size[]->size_name,
+        'thumbnail': thumbnail.asset->url, 
+          'gallery': gallery[].asset->url
+        }
+      }
+    `;
+
+    const result = await serverConfig.fetch(ALL_PRODUCTS_QUERY);
+
+    return result.map((v: productTypes) => {
+      return new Product(v);
+    });
+  }
+
+  async fetchProduct(prod: string): Promise<Product> {
+    const result = await serverConfig.fetch(PRODUCT_QUERY, {
+      prod,
+    });
+    return result.map((v: productTypes) => {
+      return new Product(v);
     });
   }
 }

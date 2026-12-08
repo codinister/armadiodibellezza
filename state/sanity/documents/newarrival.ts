@@ -6,15 +6,16 @@ export default defineType({
   type: 'document',
   fields: [
     defineField({
-      name: 'newarrival_prod',
-      title: 'ADD PRODUCT DETAIL',
+      name: 'prod',
+      title: 'ADD NEW PRODUCT',
       type: 'product',
     }),
+   
   ],
   preview: {
     select: {
-      media: 'newarrival_prod.thumbnail',
-      title: 'newarrival_prod.prod_name',
+      media: 'prod.thumbnail',
+      title: 'prod.prod_name',
     },
   },
 });

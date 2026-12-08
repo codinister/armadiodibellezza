@@ -4,7 +4,7 @@ class FetchAllNewArrival {
   constructor(private data: DataFetchingRepository) {}
 
   async execute() {
-    const result = await this.data.fetchAllNewArrival();
+    const result = await this.data.fetchProduct('new_arrival');
 
     return result
   }

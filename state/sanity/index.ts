@@ -1,6 +1,5 @@
 import clothe from './documents/clothe';
-import clotheCategory from './documents/clotheCategory';
-import hairCategory from './documents/hairCategory';
+import category from './documents/category';
 import colour from './documents/colour';
 import featured from './documents/featured';
 import hair from './documents/hair';
@@ -12,22 +11,25 @@ import slider from './documents/slider';
 import delivery from './documents/delivery';
 import sales from './documents/sales';
 import itemlist from './objects/itemlist';
+import pages from './documents/pages';
+import blockContent from './objects/blockContent';
 
-const schemas =  [
+const schemas = [
   size,
   colour,
-  clotheCategory,
-  hairCategory,
+  category,
   product,
   hair,
   clothe,
   featured,
   newarrival,
-  settings, 
+  settings,
   itemlist,
-  slider, 
-  delivery, 
-  sales
+  slider,
+  delivery,
+  sales,
+  blockContent,
+  pages
 ];
 
-export default schemas
+export default schemas;

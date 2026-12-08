@@ -96,5 +96,20 @@ export default defineType({
       type: 'text',
       title: 'Description',
     }),
+
+    defineField({
+      name: 'cat',
+      title: 'Category',
+      type: 'reference',
+      validation: (Rule) => Rule.required().error('Category field required!'),
+      to: [
+        {
+          type: 'category',
+          options: {
+            disableNew: true,
+          },
+        },
+      ],
+    }),
   ],
 });

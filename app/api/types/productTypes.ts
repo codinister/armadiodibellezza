@@ -1,8 +1,10 @@
 export type productTypes = {
+  prod_id: string; 
+  cat: string;
   prod_name: string;
   prod_price: string;
   thumbnail: string;
-  gallery: { image: string }[];
+  gallery: string[];
   size: string;
   colour: string;
   stock: string;
