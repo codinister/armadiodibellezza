@@ -1,19 +1,13 @@
 import { DataFetchingRepository } from '../ports';
 
-class FetchAllColour {
+class FetchAllCategories {
   constructor(private data: DataFetchingRepository) {}
 
   async execute() {
-    const result = await this.data.fetchAllColour();
+    const result = await this.data.fetchAllCategory();
 
-    return result
+    return result;
   }
 }
 
-export default FetchAllColour;
-
-
-
-
-
-
+export default FetchAllCategories;

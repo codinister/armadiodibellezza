@@ -1,7 +1,23 @@
+import useGetQuery from '@/state/query/useGetQuery';
+import catNormalization from '@/utils/catNormalization';
 import Link from 'next/link';
 import { FiChevronDown } from 'react-icons/fi';
 
 const Links = () => {
+  const { isPending, isError, data, error } = useGetQuery(
+    'category',
+    'category',
+  );
+
+  if (isError) {
+    console.log(error);
+    return '';
+  }
+
+  if (isPending) {
+    return '';
+  }
+
   return (
     <ul className="flex sm:flex-row flex-col gap-10">
       <li>
@@ -28,18 +44,11 @@ const Links = () => {
             group-focus-within:translate-y-0
           "
         >
-          <li>
-            <Link href="">Ladies</Link>
-          </li>
-          <li>
-            <Link href="">Men</Link>
-          </li>
-          <li>
-            <Link href="">Natural hair</Link>
-          </li>
-          <li>
-            <Link href="">Synthetic hair</Link>
-          </li>
+          {[...data?.data].sort().map((v, k) => (
+            <li key={k} className="mb-3">
+              <Link href={`/cat/${catNormalization(v)}`}>{v}</Link>
+            </li>
+          ))}
         </ul>
       </li>
     </ul>

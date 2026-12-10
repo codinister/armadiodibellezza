@@ -1,68 +1,97 @@
 'use client';
 
-import { photos } from '@/state/data/data';
-import { FiArrowRight } from 'react-icons/fi';
+import { productTypes } from '@/app/api/types/productTypes';
+import useGetQuery from '@/state/query/useGetQuery';
+import catNormalization from '@/utils/catNormalization';
+import Image from 'next/image';
+import Link from 'next/link';
 
 const Sectiontwo = () => {
+  const { isPending, isError, data, error } = useGetQuery(
+    'products',
+    'products',
+  );
+
+  if (isError) {
+    console.log(error);
+    return '';
+  }
+
+  if (isPending) {
+    return '';
+  }
+
+  const [cat1, cat2, cat3, cat4] = data?.data.map((v: productTypes) => ({
+    ...v,
+    prod_name:
+      v.prod_name.length > 49 ? v.prod_name.slice(0, 49) + '...' : v.prod_name,
+  }));
+
   return (
     <section className="category-grid section-shell" id="categories">
-      <a className="category-tile category-large" href="#shop">
-        <img src={photos.category1} alt="Women's fashion collection" />
+      <Link
+        className="category-tile category-large"
+        href={`/cat/${catNormalization(cat1?.cat)}`}
+      >
+        <Image
+          src={cat1?.thumbnail}
+          alt="Women's fashion collection"
+          width={400}
+          height={200}
+        />
         <span className="category-overlay">
           <small>FEEL GOOD, LOOK GOOD</small>
-          <strong>
-            INTIMATE
-            <br />
-            ESSENTIALS
-          </strong>
-          <b>
-            SHOP NOW <FiArrowRight />
-          </b>
+          <strong>{cat1?.prod_name}</strong>
         </span>
-      </a>
-      <a className="category-tile category-pink" href="#shop">
-        <img src={photos.category2} alt="Soft everyday essentials" />
+      </Link>
+
+      <Link
+        className="category-tile category-pink"
+        href={`/cat/${catNormalization(cat2?.cat)}`}
+      >
+        <Image
+          src={cat2?.thumbnail}
+          alt="Soft everyday essentials"
+          width={400}
+          height={200}
+        />
         <span className="category-overlay">
           <small>MADE FOR YOU</small>
-          <strong>
-            EVERYDAY
-            <br />
-            COMFORT
-          </strong>
-          <b>
-            DISCOVER <FiArrowRight />
-          </b>
+          <strong>{cat2?.prod_name}</strong>
         </span>
-      </a>
-      <a className="category-tile category-right" href="#shop">
-        <img src={photos.category3} alt="New season fashion" />
+      </Link>
+
+      <Link
+        className="category-tile category-right"
+        href={`/cat/${catNormalization(cat3?.cat)}`}
+      >
+        <Image
+          src={cat3?.thumbnail}
+          alt="New season fashion"
+          width={400}
+          height={200}
+        />
         <span className="category-overlay">
           <small>THE NEW SEASON</small>
-          <strong>
-            THE STYLE
-            <br />
-            EDIT
-          </strong>
-          <b>
-            SHOP THE EDIT <FiArrowRight />
-          </b>
+          <strong>{cat3?.prod_name}</strong>
         </span>
-      </a>
-      <a className="category-tile category-wide" href="#shop">
-        <img src={photos.category4} alt="Ladies clothing and accessories" />
+      </Link>
+      <Link
+        className="category-tile category-wide"
+        href={`/cat/${catNormalization(cat4?.cat)}`}
+      >
+        <Image
+          src={cat4?.thumbnail}
+          alt="Ladies clothing and accessories"
+          width={400}
+          height={200}
+        />
         <span className="category-overlay">
           <small>YOUR WARDROBE, REIMAGINED</small>
-          <strong>
-            THE LITTLE
-            <br />
-            LUXURIES
-          </strong>
-          <b>
-            VIEW COLLECTION <FiArrowRight />
-          </b>
+          <strong>{cat4?.prod_name}</strong>
         </span>
-      </a>
-      <a className="category-tile category-sale" href="#shop">
+      </Link>
+      <Link className="category-tile category-sale" href="#shop">
         <span className="sale-script">a little</span>
         <strong>
           20%
@@ -70,10 +99,7 @@ const Sectiontwo = () => {
           OFF
         </strong>
         <small>SELECTED STYLES</small>
-        <b>
-          SHOP SALE <FiArrowRight />
-        </b>
-      </a>
+      </Link>
     </section>
   );
 };

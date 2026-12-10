@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { fetchAllClothe } from '../../controller/controller';
+import { fetchAllTypes } from '../../controller/controller';
 
 export async function GET() {
   try {
-    const data = await fetchAllClothe();
+    const data = await fetchAllTypes();
     return NextResponse.json(data);
   } catch (err) {
     console.log(err);

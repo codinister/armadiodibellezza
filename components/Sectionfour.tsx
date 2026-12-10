@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { FiArrowRight } from 'react-icons/fi';
 
 const Sectionfour = () => {
@@ -13,9 +14,9 @@ const Sectionfour = () => {
         Take a little luxury home. Enjoy <strong>Fast Delivery</strong>of your first
         order when you join our world of beautiful things.
       </p>
-      <a href="#newsletter" className="button button-pink">
+      <Link href="/product" className="button button-pink">
         SHOP NOW <FiArrowRight />
-      </a>
+      </Link>
     </section>
   );
 };

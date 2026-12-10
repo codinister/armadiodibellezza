@@ -1,14 +1,11 @@
 'use client';
 
+import useGetQuery from '@/state/query/useGetQuery';
 import { FiArrowRight } from 'react-icons/fi';
 import { Fade } from 'react-slideshow-image';
 import 'react-slideshow-image/dist/styles.css';
 
-const spanStyle = {
-  padding: '20px',
-  background: '#efefef',
-  color: '#000000',
-};
+
 
 const divStyle = {
   display: 'flex',
@@ -17,25 +14,41 @@ const divStyle = {
   backgroundSize: 'cover',
   height: '600px',
 };
-const slideImages = [
-  {
-    url: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=85',
-    caption: 'Slide 1',
-  },
-  {
-    url: 'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=900&q=85',
-    caption: 'Slide 2',
-  },
-  {
-    url: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=85',
-    caption: 'Slide 3',
-  },
-];
 
 const Slideshow = () => {
+  const { isPending, isError, data, error } = useGetQuery('slider', 'slider');
+
+  if (isError) {
+    console.log(error);
+    return '';
+  }
+
+  if (isPending) {
+    return '';
+  }
+
+  const [one, two, three] = data?.data.map((v: { image: string }) => v.image);
+
+  const slideImages = [
+    {
+      url: one,
+    },
+    {
+      url: two,
+    },
+    {
+      url: three,
+    },
+  ];
+
   return (
     <div className="slide-container">
-      <Fade duration={4000} pauseOnHover={false} indicators={false} arrows={false}>
+      <Fade
+        duration={4000}
+        pauseOnHover={false}
+        indicators={false}
+        arrows={false}
+      >
         {slideImages.map((slideImage, index) => (
           <div key={index}>
             <div

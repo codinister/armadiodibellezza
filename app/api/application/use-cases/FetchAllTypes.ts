@@ -1,14 +1,13 @@
 import { DataFetchingRepository } from '../ports';
 
-class FetchItem {
-  
+class FetchAllTypes {
   constructor(private data: DataFetchingRepository) {}
 
-  async execute(id: string) {
-    const result = await this.data.fetchItem(id);
+  async execute() {
+    const result = await this.data.fetchAllTypes();
+
     return result;
   }
-
 }
 
-export default FetchItem;
+export default FetchAllTypes

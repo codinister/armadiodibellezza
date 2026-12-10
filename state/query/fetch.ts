@@ -7,7 +7,7 @@ const client = axios.create({
   headers: {
     'x-api-key': key,
   },
-  baseURL: '/api',
+  baseURL: '/api/presentation/routes/',
 });
 
 export default function fetch({ ...params }) {

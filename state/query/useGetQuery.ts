@@ -2,7 +2,7 @@
 import { useQuery } from '@tanstack/react-query';
 import fetch from './fetch';
 
-const useGetQuery = ({ key, url }: { url: string; key: string }) => {
+const useGetQuery = ( key: string, url: string) => {
   const fn = () => fetch({ url });
 
   return useQuery({

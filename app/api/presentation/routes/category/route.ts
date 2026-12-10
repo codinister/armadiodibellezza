@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { fetchAllColour } from '../../controller/controller';
+import {  fetchAllCategories } from '../../controller/controller';
 
 export async function GET() {
   try {
-    const data = await fetchAllColour();
+    const data = await fetchAllCategories();
     return NextResponse.json(data);
   } catch (err) {
     console.log(err);

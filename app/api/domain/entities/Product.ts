@@ -2,18 +2,20 @@ import type { productTypes } from '../../types/productTypes';
 
 class Product {
   private readonly prod_id: string;
+  private type: string;
   private cat: string;
   private prod_name: string;
   private prod_price: string;
   private thumbnail: string;
   private gallery: string[];
-  private size: string;
-  private colour: string;
+  private size: string[];
+  private colour: string[];
   private stock: string;
   private desc: string;
 
   constructor(val: productTypes) {
     this.prod_id = val.prod_id;
+    this.type = val.type;
     this.cat = val.cat;
     this.prod_name = val.prod_name;
     this.prod_price = val.prod_price;
@@ -27,6 +29,10 @@ class Product {
 
   getProdId() {
     return this.prod_id;
+  }
+
+  getType() {
+    return this.type;
   }
 
   getCat() {
