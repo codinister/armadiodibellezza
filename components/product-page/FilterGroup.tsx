@@ -1,41 +1,41 @@
-'use client';
-
-import { useState } from 'react';
-
-function FilterGroup({
-  title,
-  options,
-  swatches,
-}: {
+type FilterGroupProps = {
   title: string;
   options: string[];
   swatches?: string[];
-}) {
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
+  selected: string[];
+  onChange: (value: string) => void;
+};
 
+export default function FilterGroup({
+  title,
+  options,
+  swatches,
+  selected,
+  onChange,
+}: FilterGroupProps) {
   return (
-    <section className="border-b border-[#ededed] py-4 last:border-0">
-      <h3 className="mb-3 text-[11px] font-bold tracking-[.04em]">{title}</h3>
+    <div className="border-b border-[#eee] py-4">
+      <h3 className="mb-4 text-[11px] font-semibold uppercase tracking-[.08em]">
+        {title}
+      </h3>
 
-      <div className="space-y-2">
-        {options.map((option, i) => (
+      <div className="space-y-3">
+        {options.map((option, index) => (
           <label
             key={option}
-            className="flex cursor-pointer items-center gap-2 text-[10px] text-[#777]"
+            className="flex cursor-pointer items-center gap-2 text-[11px] text-[#777]"
           >
             <input
               type="checkbox"
-              checked={selectedOption === option}
-              onChange={() =>
-                setSelectedOption(selectedOption === option ? null : option)
-              }
-              className="h-2.75 w-2.75 accent-black"
+              checked={selected.includes(option)}
+              onChange={() => onChange(option)}
+              className="h-3 w-3 accent-[#d66a69]"
             />
 
             {swatches && (
               <span
-                className="h-2.5 w-2.5 rounded-full border border-[#ddd]"
-                style={{ backgroundColor: swatches[i] }}
+                className="h-3 w-3 rounded-full border border-[#ddd]"
+                style={{ backgroundColor: swatches[index] }}
               />
             )}
 
@@ -43,8 +43,6 @@ function FilterGroup({
           </label>
         ))}
       </div>
-    </section>
+    </div>
   );
 }
-
-export default FilterGroup;

@@ -7,29 +7,45 @@ type FilterSidebarType = {
     hex: string;
   }[];
   price: string[];
+  selectedFilters: {
+    size: string[];
+    colour: string[];
+    price: string[];
+  };
+  onFilterChange: (
+    group: 'size' | 'colour' | 'price',
+    value: string
+  ) => void;
+  onClearFilters: () => void;
 };
 
 export default function FilterSidebar({
   size,
   colour,
   price,
+  selectedFilters,
+  onFilterChange,
+  onClearFilters,
 }: FilterSidebarType) {
-
-
-  
   const filterGroups = [
     {
       title: 'Size',
       options: size,
+      selected: selectedFilters.size,
+      onChange: (value: string) => onFilterChange('size', value),
     },
     {
       title: 'Color',
       options: colour.map((v) => v.colour_name),
       swatches: colour.map((v) => v.hex),
+      selected: selectedFilters.colour,
+      onChange: (value: string) => onFilterChange('colour', value),
     },
     {
       title: 'Price',
-      options: price
+      options: price,
+      selected: selectedFilters.price,
+      onChange: (value: string) => onFilterChange('price', value),
     },
   ];
 
@@ -40,14 +56,9 @@ export default function FilterSidebar({
           <h2 className="text-[13px] font-bold tracking-[.08em]">FILTER BY</h2>
 
           <button
+            type="button"
             className="text-[10px] text-[#888]"
-            onClick={() =>
-              document
-                .querySelectorAll<HTMLInputElement>(
-                  'aside input[type="checkbox"]',
-                )
-                .forEach((input) => (input.checked = false))
-            }
+            onClick={onClearFilters}
           >
             × Clear all
           </button>

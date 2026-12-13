@@ -5,14 +5,16 @@ import FilterSidebar from './FilterSidebar';
 import ProductGrid from './ProductGrid';
 import { FiGrid, FiList, FiChevronDown, FiChevronRight } from 'react-icons/fi';
 import BreadcrumbBanner from '../item/BreadcrumbBanner';
-import { productTypes } from '@/app/api/types/productTypes';
+import type { productTypes } from '@/app/api/types/productTypes';
+
 import Image from 'next/image';
+import Currency from '../Currency';
 
 type ProductListingType = {
   prod: {
     product: productTypes[];
     colour: {
-      colour_name: string; 
+      colour_name: string;
       hex: string;
     }[];
     size: string[];
@@ -21,33 +23,129 @@ type ProductListingType = {
   };
 };
 
+type FilterType = {
+  size: string[];
+  colour: string[];
+  price: string[];
+};
+
 export default function ProductListing({ prod }: ProductListingType) {
   const [sort, setSort] = useState('default');
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const [page, setPage] = useState(1);
 
-  const products = useMemo(() => {
-    const sorted = [...prod.product];
-    if (sort === 'price-low')
-      sorted.sort((a, b) => Number(a.prod_price) - Number(b.prod_price));
-    if (sort === 'price-high')
-      sorted.sort((a, b) => Number(a.prod_price) - Number(a.prod_price));
-    if (sort === 'name')
-      sorted.sort((a, b) => a.prod_name.localeCompare(b.prod_name));
-    return sorted;
-  }, [sort]);
+  const [selectedFilters, setSelectedFilters] = useState<FilterType>({
+    size: [],
+    colour: [],
+    price: [],
+  });
 
-  const visible = page === 1 ? products.slice(0, 9) : products.slice(9);
+  const productsPerPage = 9;
+
+  const getProductSizes = (product: productTypes): string[] =>
+    product.size?.map((v) => v) ?? [];
+
+  const getProductColours = (product: productTypes): string[] =>
+    product.colour?.map((v) => v.colour_name) ?? [];
+
+  const getPriceRange = (range: string) => {
+    const numbers = range.match(/\\d+(?:\\.\\d+)?/g);
+
+    if (!numbers) return null;
+
+    const min = Number(numbers[0]);
+    const max = Number(numbers[1]);
+
+    return {
+      min,
+      max: numbers.length > 1 ? max : Infinity,
+    };
+  };
+
+  const handleFilterChange = (group: keyof FilterType, value: string) => {
+    setSelectedFilters((prev) => ({
+      ...prev,
+      [group]: prev[group].includes(value)
+        ? prev[group].filter((item) => item !== value)
+        : [...prev[group], value],
+    }));
+
+    setPage(1);
+  };
+
+  const clearFilters = () => {
+    setSelectedFilters({ size: [], colour: [], price: [] });
+    setPage(1);
+  };
+
+  const products = useMemo(() => {
+    let filtered = [...prod.product];
+
+    if (selectedFilters.size.length) {
+      filtered = filtered.filter((product) =>
+        getProductSizes(product).some((size) =>
+          selectedFilters.size.includes(size),
+        ),
+      );
+    }
+
+    if (selectedFilters.colour.length) {
+      filtered = filtered.filter((product) =>
+        getProductColours(product).some((colour) =>
+          selectedFilters.colour.includes(colour),
+        ),
+      );
+    }
+
+    if (selectedFilters.price.length) {
+      filtered = filtered.filter((product) => {
+        const productPrice = Number(product.prod_price);
+
+        return selectedFilters.price.some((range) => {
+          const parsed = Number(range);
+          return (
+            parsed !== null && productPrice >= parsed && productPrice <= parsed
+          );
+        });
+      });
+    }
+
+    if (sort === 'price-low') {
+      filtered.sort((a, b) => Number(a.prod_price) - Number(b.prod_price));
+    }
+
+    if (sort === 'price-high') {
+      filtered.sort((a, b) => Number(b.prod_price) - Number(a.prod_price));
+    }
+
+    if (sort === 'name') {
+      filtered.sort((a, b) => a.prod_name.localeCompare(b.prod_name));
+    }
+
+    return filtered;
+  }, [prod.product, selectedFilters, sort]);
+
+  const totalPages = Math.ceil(products.length / productsPerPage);
+  const visible = products.slice(
+    (page - 1) * productsPerPage,
+    page * productsPerPage,
+  );
+
+  const startItem = products.length ? (page - 1) * productsPerPage + 1 : 0;
+  const endItem = Math.min(page * productsPerPage, products.length);
 
   return (
-    <div className="mx-auto max-w-360  pb-20 pt-7">
+    <div className="mx-auto max-w-360 pb-20 pt-7">
       <BreadcrumbBanner title={prod?.title} />
 
       <div className="grid grid-cols-1 gap-7 md:grid-cols-[205px_minmax(0,1fr)] lg:gap-8">
         <FilterSidebar
-          size={prod?.size}
-          colour={prod?.colour}
-          price={prod?.price}
+          size={prod.size}
+          colour={prod.colour}
+          price={prod.price}
+          selectedFilters={selectedFilters}
+          onFilterChange={handleFilterChange}
+          onClearFilters={clearFilters}
         />
 
         <section className="min-w-0">
@@ -92,12 +190,25 @@ export default function ProductListing({ prod }: ProductListingType) {
                 </span>
               </label>
             </div>
-            <p className="text-[10px] text-[#999]">There are 12 products.</p>
+
+            <p className="text-[10px] text-[#999]">
+              There are {products.length} products.
+            </p>
           </div>
 
           <div className={view === 'grid' ? '' : 'space-y-4'}>
-            {view === 'grid' ? (
-              <ProductGrid products={visible as productTypes[]} />
+            {products.length === 0 ? (
+              <div className="py-16 text-center">
+                <p className="text-sm text-[#777]">No products found.</p>
+                <button
+                  onClick={clearFilters}
+                  className="mt-3 text-xs text-[#d66a69] underline"
+                >
+                  Clear filters
+                </button>
+              </div>
+            ) : view === 'grid' ? (
+              <ProductGrid products={visible} />
             ) : (
               visible.map((p) => (
                 <div
@@ -109,44 +220,63 @@ export default function ProductListing({ prod }: ProductListingType) {
                       src={p.thumbnail}
                       alt={p.prod_name}
                       fill
-                      className="h-full w-full object-cover"
+                      sizes="96px"
+                      className="object-cover"
                     />
                   </div>
                   <div className="pt-3">
                     <h3 className="text-xs font-medium">{p.prod_name}</h3>
                     <p className="mt-2 text-xs text-[#777]">
-                      ${Number(p.prod_price).toFixed(2)}
+                      <Currency />
+                      {Number(p.prod_price).toFixed(2)}
                     </p>
                   </div>
                 </div>
               ))
             )}
           </div>
-          <div className="mt-7 flex items-center justify-between border-t border-[#eee] pt-4 text-[10px] text-[#999]">
-            <span>Showing {page === 1 ? '1-9' : '10-12'} of 12 item(s)</span>
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => setPage(1)}
-                disabled={page === 1}
-                className={page === 1 ? 'text-[#d66a69]' : 'hover:text-black'}
-              >
-                1
-              </button>
-              <button
-                onClick={() => setPage(2)}
-                disabled={page === 2}
-                className={page === 2 ? 'text-[#d66a69]' : 'hover:text-black'}
-              >
-                2
-              </button>
-              <button
-                aria-label="Next page"
-                onClick={() => setPage(page === 1 ? 2 : 1)}
-              >
-                <FiChevronRight size={13} />
-              </button>
+
+          {products.length > 0 && (
+            <div className="mt-7 flex items-center justify-between border-t border-[#eee] pt-4 text-[10px] text-[#999]">
+              <span>
+                Showing {startItem}-{endItem} of {products.length} item(s)
+              </span>
+
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setPage(1)}
+                  disabled={page === 1}
+                  className={page === 1 ? 'text-[#d66a69]' : 'hover:text-black'}
+                >
+                  1
+                </button>
+
+                {totalPages > 1 && (
+                  <button
+                    onClick={() => setPage(totalPages)}
+                    disabled={page === totalPages}
+                    className={
+                      page === totalPages
+                        ? 'text-[#d66a69]'
+                        : 'hover:text-black'
+                    }
+                  >
+                    {totalPages}
+                  </button>
+                )}
+
+                <button
+                  aria-label="Next page"
+                  disabled={page === totalPages}
+                  onClick={() =>
+                    setPage((prev) => Math.min(prev + 1, totalPages))
+                  }
+                >
+                  <FiChevronRight size={13} />
+                </button>
+              </div>
             </div>
-          </div>
+          )}
         </section>
       </div>
     </div>

@@ -27,7 +27,7 @@ export default function ProductInfo({ prodInfo }: ProductInfoTypes) {
   const [color, setColor] = useState(0);
   const [added, setAdded] = useState(false);
 
-  const [selectedSize, setSelectedSize] = useState('M');
+  const [selectedSize, setSelectedSize] = useState(sizes[0]);
 
   const path = usePathname();
   const url = 'https://www.armadiodibellezza.com' + path;
