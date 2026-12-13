@@ -1,0 +1,189 @@
+[
+  {
+    "id": 1,
+    "name": "AUTOMATIC III DAY DATE",
+    "price": 30.5,
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900&q=85",
+    "category": "T-Shirts",
+    "color": "Navy",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "composition": "Cotton",
+    "style": "Casual",
+    "supplier": "Fashion Supplier",
+    "badge": "New"
+  },
+  {
+    "id": 2,
+    "name": "V8 QUARTZ CHRONOGRAPH",
+    "price": 33.99,
+    "image": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=900&q=85",
+    "category": "T-Shirts",
+    "color": "White",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "composition": "Cotton",
+    "style": "Daily"
+  },
+  {
+    "id": 3,
+    "name": "PR 100 FETE LUTTE SUISSE",
+    "price": 52.99,
+    "image": "https://images.unsplash.com/photo-1527719327859-c6ce80353573?w=900&q=85",
+    "category": "T-Shirts",
+    "color": "White",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "composition": "Polyester",
+    "style": "Casual"
+  },
+  {
+    "id": 4,
+    "name": "EVERYTIME SVISSIMATIC",
+    "price": 66.98,
+    "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=900&q=85",
+    "category": "T-Shirts",
+    "color": "Black",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "composition": "Cotton",
+    "style": "Street"
+  },
+  {
+    "id": 5,
+    "name": "PR 100 CHRONOGRAPH",
+    "price": 50.99,
+    "image": "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=900&q=85",
+    "category": "T-Shirts",
+    "color": "White",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "composition": "Cotton",
+    "style": "Casual"
+  },
+  {
+    "id": 6,
+    "name": "EXCELLENCE 10K GOLD",
+    "price": 25.99,
+    "image": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=900&q=85",
+    "category": "T-Shirts",
+    "color": "White",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "composition": "Cotton",
+    "style": "Daily"
+  },
+  {
+    "id": 7,
+    "name": "BERGMANN CLASSIC WATCH",
+    "price": 68.99,
+    "image": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=900&q=85",
+    "category": "T-Shirts",
+    "color": "White",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "composition": "Cotton",
+    "style": "Classic"
+  },
+  {
+    "id": 8,
+    "name": "MINIMAL 3/4 SLEEVE PRINT",
+    "price": 75.99,
+    "image": "https://images.unsplash.com/photo-1506629905607-d9d4a8e3b4a4?w=900&q=85",
+    "category": "T-Shirts",
+    "color": "Black",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "composition": "Polyester",
+    "style": "Street"
+  },
+  {
+    "id": 9,
+    "name": "SWISSMATIC OF EVERYTHING",
+    "price": 66.98,
+    "image": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=900&q=85",
+    "category": "T-Shirts",
+    "color": "Blue",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "composition": "Cotton",
+    "style": "Daily"
+  },
+  {
+    "id": 10,
+    "name": "ESSENTIAL GRAPHIC TEE",
+    "price": 39.99,
+    "image": "https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?w=900&q=85",
+    "category": "T-Shirts",
+    "color": "Grey",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "composition": "Cotton",
+    "style": "Casual"
+  },
+  {
+    "id": 11,
+    "name": "WEEKEND LOGO TEE",
+    "price": 44.5,
+    "image": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=85",
+    "category": "T-Shirts",
+    "color": "Beige",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "composition": "Cotton",
+    "style": "Daily"
+  },
+  {
+    "id": 12,
+    "name": "URBAN FIT T-SHIRT",
+    "price": 49.0,
+    "image": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=900&q=85",
+    "category": "T-Shirts",
+    "color": "Navy",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "composition": "Cotton",
+    "style": "Street"
+  }
+]

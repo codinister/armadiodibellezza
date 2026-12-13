@@ -9,7 +9,10 @@ class Product {
   private thumbnail: string;
   private gallery: string[];
   private size: string[];
-  private colour: string[];
+  private colour: {
+    colour_name: string; 
+    hex: string;
+  }[];
   private stock: string;
   private desc: string;
 

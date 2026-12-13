@@ -4,18 +4,24 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import data from '@/data/product.json';
+import { ProductGalleryType } from '@/clientTypes/itemTypes';
 
-export default function ProductGallery() {
+type ProductGalleryTypes = {
+  prodgallery: ProductGalleryType;
+};
+
+export default function ProductGallery({ prodgallery }: ProductGalleryTypes) {
   const [active, setActive] = useState(0);
 
   const images = data.product.images;
+  const { gallery, img } = prodgallery;
 
   return (
     <div className="min-w-0">
       {/* Main Product Image */}
       <div className="product-image relative aspect-[.98] overflow-hidden">
         <Image
-          src={images[active]}
+          src={active ? gallery[active]: img}
           alt={data.product.title}
           fill
           priority={active === 0}
@@ -26,7 +32,7 @@ export default function ProductGallery() {
 
       {/* Product Thumbnails */}
       <div className="mt-3 grid grid-cols-3 gap-3 sm:gap-4">
-        {images.map((src, index) => (
+        {gallery?.slice(0,3).map((src, index) => (
           <button
             key={src}
             type="button"

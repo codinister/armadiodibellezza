@@ -3,21 +3,18 @@
 
 import { FiArrowRight } from 'react-icons/fi';
 import ProductCard from './ProductCard';
-import { useState } from 'react';
 import useGetQuery from '@/state/query/useGetQuery';
 import { productTypes } from '@/app/api/types/productTypes';
 import Link from 'next/link';
 
 const Sectionfive = () => {
 
-  const [cart, setCart] = useState(0);
 
-  const addToBag = () => setCart((count) => count + 1);
 
 
     const { isPending, isError, data, error } = useGetQuery(
-    'featured',
-    'featured',
+    'featuredproduct',
+    'products/type/featured',
   );
 
   if (isError) {
@@ -39,14 +36,14 @@ const Sectionfive = () => {
         <span className="heading-rule" />
       </div>
       <div className="p-6 flex gap-6 sm:flex-row flex-col">
-        {products.map((product: productTypes) => (
+        {products && products.product.map((product: productTypes) => (
           <div key={product.prod_id} className="flex-1">
-          <ProductCard  product={product} onAdd={addToBag} />
+          <ProductCard  product={product} />
           </div>
         ))}
       </div>
-      <Link href="/product" className="button button-outline featured-more">
-        SHOP ALL PRODUCTS <FiArrowRight />
+      <Link href="/product/featured" className="button button-outline featured-more">
+        SHOP ALL FEATURED <FiArrowRight />
       </Link>
     </section>
   );

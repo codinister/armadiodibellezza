@@ -1,19 +1,28 @@
 import FetchAllCategories from '../../application/use-cases/FetchAllCategories';
 import FetchAllDelivery from '../../application/use-cases/FetchAllDelivery';
-import FetchAllFeatured from '../../application/use-cases/FetchAllFeatured';
-import FetchAllNewArrival from '../../application/use-cases/FetchAllNewArrival';
 import FetchAllPages from '../../application/use-cases/FetchAllPages';
 import FetchAllProducts from '../../application/use-cases/FetchAllProducts';
 import FetchAllSales from '../../application/use-cases/FetchAllSales';
 import FetchAllSettings from '../../application/use-cases/FetchAllSettings';
 import FetchAllSlider from '../../application/use-cases/FetchAllSlider';
 import FetchAllTypes from '../../application/use-cases/FetchAllTypes';
+import FetchUniqueCats from '../../application/use-cases/FetchProductByCat';
+import FetchProductById from '../../application/use-cases/FetchProductById';
+import FetchProductByType from '../../application/use-cases/FetchProductByType';
 import SanityDataFetchingRepository from '../../infrastructure/SanityDataFetchingRepository';
 
 const data = new SanityDataFetchingRepository();
 
 export const fetchAllProducts = async () => {
   return await new FetchAllProducts(data).execute();
+};
+
+export const fetchProductById = async (id: string) => {
+  return await new FetchProductById(data).execute(id);
+};
+
+export const fetchUniqueCats = async () => {
+  return await new FetchUniqueCats(data).execute();
 };
 
 export const fetchAllCategories = async () => {
@@ -32,12 +41,8 @@ export const fetchAllPages = async () => {
   return await new FetchAllPages(data).execute();
 };
 
-export const fetchAllFeatured = async () => {
-  return await new FetchAllFeatured(data).execute();
-};
-
-export const fetchAllNewArrival = async () => {
-  return await new FetchAllNewArrival(data).execute();
+export const fetchProductByType = async (slug: string) => {
+  return await new FetchProductByType(data).execute(slug);
 };
 
 export const fetchAllSales = async () => {

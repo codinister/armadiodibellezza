@@ -6,18 +6,15 @@ import { useState } from 'react';
 import useGetQuery from '@/state/query/useGetQuery';
 import { productTypes } from '@/app/api/types/productTypes';
 import Link from 'next/link';
-import catNormalization from '@/utils/catNormalization';
+
 
 const Sectionthree = () => {
   const [slide, setSlide] = useState(0);
 
-  const [cart, setCart] = useState(0);
-
-  const addToBag = () => setCart((count) => count + 1);
 
   const { isPending, isError, data, error } = useGetQuery(
     'newarrival',
-    'newarrival',
+    'products/type/new_arrival',
   );
 
   if (isError) {
@@ -29,7 +26,8 @@ const Sectionthree = () => {
     return '';
   }
 
-  const products = data?.data;
+  const products = data?.data || []
+
 
   return (
     <section className="section-shell arrivals" id="shop">
@@ -53,10 +51,8 @@ const Sectionthree = () => {
         </button>
       </div>
       <div className="product-grid arrivals-grid" data-slide={slide}>
-        {products.slice(slide, slide + 3).map((product: productTypes) => (
-
-            <ProductCard   key={product.prod_id} product={product} onAdd={addToBag} />
-        
+        {products && products?.product?.slice(slide, slide + 3).map((product: productTypes) => (
+          <ProductCard key={product.prod_id} product={product} />
         ))}
       </div>
       <Link href="/product/new_arrival" className="text-link centered-link">

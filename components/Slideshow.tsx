@@ -27,7 +27,7 @@ const Slideshow = () => {
     return '';
   }
 
-  const [one, two, three] = data?.data.map((v: { image: string }) => v.image);
+  const [one, two, three] = [...data?.data].map((v: { image: string }) => v.image);
 
   const slideImages = [
     {

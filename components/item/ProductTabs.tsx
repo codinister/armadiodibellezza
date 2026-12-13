@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 const tabs = ['Description', '.', ''];
 
-export default function ProductTabs() {
+export default function ProductTabs({desc}: {desc: string}) {
   const [active, setActive] = useState('Description');
   return (
     <section className="page-shell mt-50 border-t border-[#eee] pt-2">
@@ -24,15 +24,7 @@ export default function ProductTabs() {
       <div className="min-h-28 py-5 text-[12px] leading-[1.9] text-[#666]">
         {active === 'Description' && (
           <p>
-            Fashion has been creating well-designed collections since 2010. The
-            brand offers feminine designs delivering stylish separates and
-            statement dresses which have since evolved into a full ready-to-wear
-            collection in which every item is a vital part of a woman’s
-            wardrobe. The result? Cool, easy, chic looks with youthful elegance
-            and unmistakable signature style. All the beautiful pieces are made
-            in Italy and manufactured with the greatest attention. Now Fashion
-            extends to a range of accessories including shoes, hats, belts and
-            more!
+        {desc}
           </p>
         )}
         {active === 'Product Details' && (

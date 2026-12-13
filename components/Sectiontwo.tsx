@@ -8,8 +8,8 @@ import Link from 'next/link';
 
 const Sectiontwo = () => {
   const { isPending, isError, data, error } = useGetQuery(
-    'products',
-    'products',
+    'uniquecats',
+    'products/uniquecats',
   );
 
   if (isError) {
@@ -21,7 +21,9 @@ const Sectiontwo = () => {
     return '';
   }
 
-  const [cat1, cat2, cat3, cat4] = data?.data.map((v: productTypes) => ({
+  const arr = data?.data || []
+
+  const [cat1, cat2, cat3, cat4] = arr.map((v: productTypes) => ({
     ...v,
     prod_name:
       v.prod_name.length > 49 ? v.prod_name.slice(0, 49) + '...' : v.prod_name,
@@ -34,7 +36,7 @@ const Sectiontwo = () => {
         href={`/cat/${catNormalization(cat1?.cat)}`}
       >
         <Image
-          src={cat1?.thumbnail}
+          src={cat1?.thumbnail || '/empty.jpg'}
           alt="Women's fashion collection"
           width={400}
           height={200}
@@ -50,7 +52,7 @@ const Sectiontwo = () => {
         href={`/cat/${catNormalization(cat2?.cat)}`}
       >
         <Image
-          src={cat2?.thumbnail}
+          src={cat2?.thumbnail  || '/empty.jpg'}
           alt="Soft everyday essentials"
           width={400}
           height={200}
@@ -66,7 +68,7 @@ const Sectiontwo = () => {
         href={`/cat/${catNormalization(cat3?.cat)}`}
       >
         <Image
-          src={cat3?.thumbnail}
+          src={cat3?.thumbnail  || '/empty.jpg'}
           alt="New season fashion"
           width={400}
           height={200}
@@ -81,7 +83,7 @@ const Sectiontwo = () => {
         href={`/cat/${catNormalization(cat4?.cat)}`}
       >
         <Image
-          src={cat4?.thumbnail}
+          src={cat4?.thumbnail  || '/empty.jpg'}
           alt="Ladies clothing and accessories"
           width={400}
           height={200}

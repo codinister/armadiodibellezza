@@ -13,13 +13,29 @@ import Product from '../domain/entities/Product';
 import { productTypes } from '../types/productTypes';
 import CapitalizeFirstChar from '../domain/value-objects/CapitalizeFirstChar';
 
-const PRODUCT_QUERY = groq`*[_type == $prod]{
+
+const PRODUCT_QUERY_BY_ID = groq`*[_id == $prod_id]{
         'prod_id': _id,
         'type': _type,
           ...prod{
           ..., 
           'cat': cat->cat_name,
-          'colour': colour[]->colour_name,
+          'colour': colour[]->{colour_name, hex},
+          'size': size[]->size_name,
+          'thumbnail': thumbnail.asset->url, 
+          'gallery': gallery[].asset->url
+          }
+      }
+    `;
+
+
+const PRODUCT_QUERY = groq`*[_type == $type]{
+        'prod_id': _id,
+        'type': _type,
+          ...prod{
+          ..., 
+          'cat': cat->cat_name,
+          'colour': colour[]->{colour_name,hex},
           'size': size[]->size_name,
           'thumbnail': thumbnail.asset->url, 
           'gallery': gallery[].asset->url
@@ -99,6 +115,12 @@ class SanityDataFetchingRepository implements DataFetchingRepository {
     });
   }
 
+    async fetchAllCategory(): Promise<string[]> {
+    const data = await this.fetchAllProducts();
+    const arr = new Set(Object.values(data).map((v: { cat: string }) => v.cat));
+    return [...arr];
+  }
+
   async fetchAllProducts(): Promise<Product> {
     const ALL_PRODUCTS_QUERY = groq`*[_type in ['hair','clothe','featured','new_arrival']]{
         'prod_id': _id,
@@ -106,7 +128,7 @@ class SanityDataFetchingRepository implements DataFetchingRepository {
         ...prod{
          ..., 
         'cat': cat->cat_name,
-        'colour': colour[]->colour_name,
+        'colour': colour[]->{colour_name, hex},
         'size': size[]->size_name,
         'thumbnail': thumbnail.asset->url, 
           'gallery': gallery[].asset->url
@@ -117,20 +139,11 @@ class SanityDataFetchingRepository implements DataFetchingRepository {
     const result = await serverConfig.fetch(ALL_PRODUCTS_QUERY);
 
     return result.map((v: productTypes) => {
-      return new Product({
-        ...v,
-        type: new CapitalizeFirstChar(v.type).getName(),
-        cat: new CapitalizeFirstChar(v.cat).getName(),
-        prod_name: new CapitalizeFirstChar(v.prod_name).getName()
-      });
+return this.queryOutput(v)
     });
   }
 
-  async fetchAllCategory(): Promise<string[]> {
-    const data = await this.fetchAllProducts();
-    const arr = new Set(Object.values(data).map((v: { cat: string }) => v.cat));
-    return [...arr];
-  }
+
 
   async fetchAllTypes(): Promise<string[]> {
     const data = await this.fetchAllProducts();
@@ -140,13 +153,34 @@ class SanityDataFetchingRepository implements DataFetchingRepository {
     return [...arr];
   }
 
-  async fetchProduct(prod: string): Promise<Product> {
+  async fetchProductByType(type: string): Promise<Product> {
     const result = await serverConfig.fetch(PRODUCT_QUERY, {
-      prod,
+      type,
     });
     return result.map((v: productTypes) => {
-      return new Product(v);
+    return this.queryOutput(v)
     });
+  }
+
+    async fetchProductById(prod_id: string): Promise<Product> {
+    const [result] = await serverConfig.fetch(PRODUCT_QUERY_BY_ID, {
+      prod_id,
+    });
+
+     return this.queryOutput(result)
+    
+  }
+
+
+  
+
+  queryOutput(v: productTypes){
+     return new Product({
+        ...v,
+        type: new CapitalizeFirstChar(v.type).getName(),
+        cat: new CapitalizeFirstChar(v.cat).getName(),
+        prod_name: new CapitalizeFirstChar(v.prod_name).getName()
+      });
   }
 }
 

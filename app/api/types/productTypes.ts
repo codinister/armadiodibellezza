@@ -9,7 +9,10 @@ export type productTypes = {
   thumbnail: string;
   gallery: string[];
   size: string[];
-  colour: string[];
+  colour: {
+    colour_name: string; 
+    hex: string;
+  }[];
   stock: string;
   desc: string;
 };

@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
-import { fetchAllNewArrival } from '../../controller/controller';
+import { fetchUniqueCats } from '../../../controller/controller';
 
 export async function GET() {
   try {
-    const data = await fetchAllNewArrival();
-    return NextResponse.json(data);
+    const product = await fetchUniqueCats();
+
+    return NextResponse.json(product.slice(0, 4));
   } catch (err) {
     console.log(err);
     return NextResponse.json({

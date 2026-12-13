@@ -62,6 +62,11 @@ export default defineType({
       title: 'Whatsapp',
       type: 'string',
     }),
+    defineField({
+      name: 'currency',
+      title: 'Currency',
+      type: 'string',
+    }),
   ],
   preview: {
     select: {
