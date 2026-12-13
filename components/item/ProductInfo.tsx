@@ -3,27 +3,25 @@ import { useState } from 'react';
 import {
   FiFacebook,
   FiTwitter,
+  FiLinkedin,
   FiPlus,
   FiMinus,
   FiShare2,
 } from 'react-icons/fi';
-import { FaPinterestP } from 'react-icons/fa';
 import Currency from '../Currency';
 import type { ProductInfoType } from '@/clientTypes/itemTypes';
+import { usePathname } from 'next/navigation';
+import FacebookShare from '../share/FacebookShare';
+import TwitterShare from '../share/TwitterShare';
+import LinkedinShare from '../share/LinkedinShare';
+import Share from '../share/Share';
 
 type ProductInfoTypes = {
-  prodInfo: ProductInfoType
+  prodInfo: ProductInfoType;
 };
 
 export default function ProductInfo({ prodInfo }: ProductInfoTypes) {
-  const {
-    prod_name,
-    swatches,
-    excerpt,
-    price,
-    sizes,
-    prod_qty
-  } = prodInfo;
+  const { prod_name, swatches, excerpt, price, sizes, prod_qty } = prodInfo;
 
   const [quantity, setQuantity] = useState(1);
   const [color, setColor] = useState(0);
@@ -31,16 +29,19 @@ export default function ProductInfo({ prodInfo }: ProductInfoTypes) {
 
   const [selectedSize, setSelectedSize] = useState('M');
 
+  const path = usePathname();
+  const url = 'https://www.armadiodibellezza.com' + path;
+
   return (
     <section className="pt-1">
       <h1 className="product-title">{prod_name}</h1>
 
       <div className="mt-2 flex items-center gap-3 text-[11px] text-[#777]">
         <span>Share</span>
-        <FiFacebook />
-        <FiTwitter />
-        <FaPinterestP />
-        <FiShare2 />
+        <FacebookShare url={url} />
+        <TwitterShare url={url} text={excerpt} />
+        <LinkedinShare url={url} />
+        <Share url={url} />
       </div>
 
       <p className="mt-2 text-[24px] font-semibold text-[#bd4d58]">
@@ -54,19 +55,24 @@ export default function ProductInfo({ prodInfo }: ProductInfoTypes) {
       <div className="mt-5">
         <p className="mb-2 text-[10px] uppercase tracking-[.12em]">Color</p>
         <div className="flex gap-3">
-          {swatches.map((swatch: {
-            hex: string; 
-            colour_name: string;
-          }, index) => (
-            <button
-              key={swatch.hex}
-              onClick={() => setColor(index)}
-              aria-label={`Choose color ${index}`}
-              aria-pressed={color === index}
-              className={`h-3.75 w-3.75 rounded-full ring-offset-2 ${color === index ? 'ring-1 ring-[#555]' : ''}`}
-              style={{ backgroundColor: swatch.hex }}
-            />
-          ))}
+          {swatches.map(
+            (
+              swatch: {
+                hex: string;
+                colour_name: string;
+              },
+              index,
+            ) => (
+              <button
+                key={swatch.hex}
+                onClick={() => setColor(index)}
+                aria-label={`Choose color ${index}`}
+                aria-pressed={color === index}
+                className={`h-3.75 w-3.75 rounded-full ring-offset-2 ${color === index ? 'ring-1 ring-[#555]' : ''}`}
+                style={{ backgroundColor: swatch.hex }}
+              />
+            ),
+          )}
         </div>
       </div>
 
