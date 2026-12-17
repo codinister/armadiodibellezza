@@ -12,7 +12,7 @@ const config = {
 };
 
 const combine = combineReducers({
-  cart: cartReducer,
+  order: cartReducer,
 });
 
 const reducer = persistReducer(config, combine);

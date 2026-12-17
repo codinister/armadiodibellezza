@@ -3,8 +3,8 @@
 import { productTypes } from '@/app/api/types/productTypes';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FiArrowRight } from 'react-icons/fi';
 import Currency from './Currency';
+import CartBtn from './cart/CartBtn';
 
 const ProductCard = ({ product }: { product: productTypes }) => {
   return (
@@ -20,17 +20,15 @@ const ProductCard = ({ product }: { product: productTypes }) => {
               height={400}
             />
           </Link>
-
           <span className="product-tag">New</span>
-
-          <button className="quick-add">
-            ADD TO BAG <FiArrowRight />
-          </button>
+          <CartBtn clss="quick-add" product={product} />
         </div>
 
         <p className="product-category">{product.cat}</p>
         <h3>{product.prod_name}</h3>
-        <p className="product-price"><Currency /> {product.prod_price}</p>
+        <p className="product-price">
+          <Currency /> {product.prod_price}
+        </p>
       </article>
     </>
   );

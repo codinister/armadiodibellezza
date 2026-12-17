@@ -9,19 +9,21 @@ import {
   FiShare2,
 } from 'react-icons/fi';
 import Currency from '../Currency';
-import type { ProductInfoType } from '@/clientTypes/itemTypes';
+import type { cartTypes, ProductInfoType } from '@/clientTypes/itemTypes';
 import { usePathname } from 'next/navigation';
 import FacebookShare from '../share/FacebookShare';
 import TwitterShare from '../share/TwitterShare';
 import LinkedinShare from '../share/LinkedinShare';
 import Share from '../share/Share';
+import { useSelector } from 'react-redux';
 
 type ProductInfoTypes = {
   prodInfo: ProductInfoType;
 };
 
 export default function ProductInfo({ prodInfo }: ProductInfoTypes) {
-  const { prod_name, swatches, excerpt, price, sizes, prod_qty } = prodInfo;
+  const { prod_name, swatches, excerpt, price, sizes, prod_qty, prod_id } =
+    prodInfo;
 
   const [quantity, setQuantity] = useState(1);
   const [color, setColor] = useState(0);
@@ -31,6 +33,10 @@ export default function ProductInfo({ prodInfo }: ProductInfoTypes) {
 
   const path = usePathname();
   const url = 'https://www.armadiodibellezza.com' + path;
+
+  const carts = useSelector((state: { order: cartTypes }) => state.order);
+
+  const btn_status = carts.ids.includes(prod_id);
 
   return (
     <section className="pt-1">
@@ -119,8 +125,10 @@ export default function ProductInfo({ prodInfo }: ProductInfoTypes) {
 
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <button
+        disabled={btn_status}
           onClick={() => setAdded(true)}
-          className="bg-black px-7 py-3 text-[11px] uppercase tracking-[.12em] text-white hover:bg-[#bd4d58]"
+          className="bg-black px-7 py-3 text-[11px] uppercase tracking-[.12em] 
+          text-white enabled:hover:bg-[#bd4d58] disabled:opacity-20 disabled:cursor-not-allowed"
         >
           {added ? 'Added to cart' : 'Add to cart'}
         </button>

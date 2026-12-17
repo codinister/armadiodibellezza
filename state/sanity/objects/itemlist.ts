@@ -7,15 +7,20 @@ export default defineType({
 
   fields: [
     defineField({
+      name: 'prod_id',
+      type: 'string',
+      title: 'Product ID',
+    }),
+    defineField({
       name: 'qty',
       type: 'number',
       title: 'Qty',
     }),
 
     defineField({
-      name: 'desc',
+      name: 'prod_name',
       type: 'string',
-      title: 'Description',
+      title: 'Product Name',
     }),
 
     defineField({
@@ -40,6 +45,11 @@ export default defineType({
       name: 'amount',
       type: 'string',
       title: 'Amount',
+    }),
+    defineField({
+      name: 'img',
+      type: 'string',
+      title: 'Image',
     }),
   ],
 });

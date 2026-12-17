@@ -15,6 +15,7 @@ export default defineType({
       name: 'hex',
       title: 'Hex Code',
       type: 'string',
+      validation: Rule => Rule.required().error('Hex code field required!')
     }),
   ],
 });
