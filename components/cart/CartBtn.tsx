@@ -1,22 +1,21 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '../ui/sheet';
 import { useDispatch, useSelector } from 'react-redux';
-import { productTypes } from '@/app/api/types/productTypes';
-import { cartTypes } from '@/clientTypes/itemTypes';
+import { cartBtnProductTypes, cartTypes } from '@/clientTypes/itemTypes';
 import { addCart } from '@/state/redux/reducers/cartSlice';
 import { FiArrowRight } from 'react-icons/fi';
 import CartTotal from './CartTotal';
 import Carts from './Carts';
 
 type CartBtnType = {
-  product: productTypes;
+  product: cartBtnProductTypes;
   clss: string;
 };
 
 const CartBtn = ({ product, clss }: CartBtnType) => {
-  const { prod_id, prod_name, size, colour, prod_price, thumbnail, stock } =
+  const { prod_id, prod_qty, prod_name, size, colour, prod_price, thumbnail, stock } =
     product;
 
   const dispatch = useDispatch();
@@ -26,15 +25,13 @@ const CartBtn = ({ product, clss }: CartBtnType) => {
   const btn_status = carts.ids.includes(product?.prod_id);
   const [open, setOpen] = useState(false);
 
-
-
   const handleClick = () => {
     const obj = {
       prod_id: prod_id ?? '',
-      qty: 1,
+      qty: prod_qty ?? 1,
       prod_name: prod_name ?? '',
-      size: size?.[0] ?? '',
-      colour: colour?.[0].hex ?? '',
+      size: size ?? '',
+      colour: colour ?? '',
       unit_price: prod_price ?? '',
       amount: prod_price ?? '',
       img: thumbnail ?? '',
@@ -47,7 +44,7 @@ const CartBtn = ({ product, clss }: CartBtnType) => {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         disabled={btn_status}
-        className={`${clss} disabled:opacity-20 disabled:cursor-not-allowed`}
+        className={`${clss} flex gap-3 items-center disabled:opacity-20 disabled:cursor-not-allowed`}
         onClick={handleClick}
       >
         ADD TO CART <FiArrowRight />

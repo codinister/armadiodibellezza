@@ -7,6 +7,7 @@ import { FaMinus } from 'react-icons/fa';
 import { useDispatch } from 'react-redux';
 import Currency from '../Currency';
 import { MdClose } from 'react-icons/md';
+import Link from 'next/link';
 
 
 const CartItems = ({ item }: { item: itemTypes }) => {
@@ -35,7 +36,7 @@ const CartItems = ({ item }: { item: itemTypes }) => {
 
   return (
     <div className="flex gap-2 p-4">
-      <div
+      <Link href={`/item/${item?.prod_id}`}
         className="relative h-40 flex-1 rounded-lg"
         style={{
           backgroundImage: `url(${item.img})`,
@@ -50,7 +51,7 @@ const CartItems = ({ item }: { item: itemTypes }) => {
         >
           <MdClose />
         </span>
-      </div>
+      </Link>
       <div className="flex-3">
         <strong>{item?.prod_name}</strong>
         <p>

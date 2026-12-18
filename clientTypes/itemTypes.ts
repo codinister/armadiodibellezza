@@ -7,15 +7,24 @@ export type itemTypes = {
   unit_price: string;
   amount: string;
   img: string;
-  stock: string
+  stock: string;
 };
 
 
-
+export type cartBtnProductTypes = {
+    prod_id: string;
+    prod_qty: number;
+    prod_name: string;
+    size: string;
+    colour: string;
+    prod_price: string;
+    thumbnail: string;
+    stock: string;
+  }
 
 export type cartTypes = {
   cart: Record<string, itemTypes>;
-  amount: number; 
+  amount: number;
   count: number;
   ids: string[];
 };
@@ -26,8 +35,10 @@ export type ProductInfoType = {
   price: string;
   prod_name: string;
   sizes: string[];
-  prod_qty: string;
+  prod_qty: number;
   prod_id: string;
+  thumbnail: string;
+  stock: string;
 };
 
 export type ProductGalleryType = {

@@ -24,9 +24,10 @@ export default function ItemPageComponent({ data }: ItemPageComponentType) {
     price: data?.prod_price ?? '',
     prod_name: data?.prod_name ?? '', 
     sizes: data?.size ?? [], 
-    prod_qty: data?.stock ?? '',
+    prod_qty: 1,
     prod_id: data?.prod_id ?? '',
-    stock: data?.stock
+    stock: data?.stock,
+    thumbnail: data?.thumbnail ?? '',
   };
 
   return (

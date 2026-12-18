@@ -164,6 +164,16 @@ input {
   margin: 0 0 16px;
   letter-spacing: -1.3px;
 }
+
+.itembtn {
+  background-color: #000;
+  padding: 12px 28px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+
 .hero h1 em {
   color: #d97993;
   font-weight: 400;
@@ -1146,52 +1156,6 @@ input {
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @import 'tailwindcss';
 
 :root {
@@ -1267,4 +1231,3 @@ input {
     width: min(100% - 30px, 560px);
   }
 }
-
