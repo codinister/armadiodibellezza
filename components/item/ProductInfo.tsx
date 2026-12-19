@@ -111,7 +111,7 @@ export default function ProductInfo({ prodInfo }: ProductInfoTypes) {
         <div className="flex items-center gap-4 border border-[#eee] px-3 py-2 text-[12px]">
           <button
             onClick={() => {
-              const qty = Number(quantity) - 1;
+              const qty = Number(itemQty) - 1;
               const calc = qty < 1 ? 1 : qty;
               if (arr.includes(prod_id)) {
                 dispatch(updateQty({ prod_id, qty: calc }));
@@ -127,8 +127,8 @@ export default function ProductInfo({ prodInfo }: ProductInfoTypes) {
           <span>{itemQty}</span>
           <button
             onClick={() => {
-              const qty = Number(quantity) + 1;
-              const calc = qty > Number(stock) ? Number(stock) : qty;
+              const qty = Number(itemQty) + 1;
+              const calc = qty >= Number(stock) ? Number(stock) : qty;
               if (arr.includes(prod_id)) {
                 dispatch(updateQty({ prod_id, qty: calc }));
               } else {
