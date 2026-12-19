@@ -7,7 +7,6 @@ import Currency from './Currency';
 import CartBtn from './cart/CartBtn';
 
 const ProductCard = ({ product }: { product: productTypes }) => {
-
   return (
     <>
       <article className="product-card">
