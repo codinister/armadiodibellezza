@@ -24,6 +24,7 @@ const CartItems = ({ item }: { item: itemTypes }) => {
     dispatch(updateQty({ prod_id: item?.prod_id, qty: qty < 1 ? 1 : qty }));
   };
 
+
   const incrementalFn = () => {
     const qty = Number(item?.qty) + 1;
     dispatch(
@@ -68,6 +69,11 @@ const CartItems = ({ item }: { item: itemTypes }) => {
             }}
           ></span>
         </p>
+
+
+
+
+
         <div className="flex gap-1 mt-4">
           <button
             className="cursor-pointer border border-gray-500 rounded-sm w-10 h-6 flex justify-center items-center text-sm  text-gray-500 hover:bg-primary hover:text-white"
@@ -83,6 +89,10 @@ const CartItems = ({ item }: { item: itemTypes }) => {
             <FaPlus />
           </button>
         </div>
+
+
+
+
       </div>
     </div>
   );

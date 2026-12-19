@@ -10,6 +10,12 @@ export type itemTypes = {
   stock: string;
 };
 
+export type DeliveryDetails = {
+  fullName: string;
+  email: string;
+  phone: string;
+  destination: string;
+};
 
 export type cartBtnProductTypes = {
     prod_id: string;
