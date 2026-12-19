@@ -4,6 +4,7 @@ import { productTypes } from '@/app/api/types/productTypes';
 import fetch from '@/state/query/fetch';
 import { useState } from 'react';
 import { FiSearch } from 'react-icons/fi';
+import { AiOutlineLoading3Quarters } from 'react-icons/ai';
 
 type SearchFieldTypes = {
   setSearchResults: (value: productTypes[]) => void;
@@ -11,27 +12,36 @@ type SearchFieldTypes = {
 
 export default function SearchField({ setSearchResults }: SearchFieldTypes) {
   const [query, setQuery] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  async function handleSubmit(event: React.ChangeEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const trimmedQuery = query.trim();
-    if (!trimmedQuery) return;
+    if (!trimmedQuery || loading) return;
 
-    const data = await fetch({
-      url: `/products/search/${trimmedQuery}`,
-    });
+    setLoading(true);
 
-    const result = data?.data.product ?? [];
+    try {
+      const data = await fetch({
+        url: `/products/search/${encodeURIComponent(trimmedQuery)}`,
+      });
 
-    setSearchResults(result);
+      const result = data?.data.product ?? [];
+
+      setSearchResults(result);
+    } catch (error) {
+      console.error('Search failed:', error);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
     <form
       onSubmit={handleSubmit}
       role="search"
-      className="flex w-full items-center gap-2 rounded-lg border border-gray-300 bg-white p-1.5 shadow-sm transition focus-within:border-gray-900 focus-within:ring-2 focus-within:ring-gray-900/10 mt-5"
+      className="mt-5 flex w-full items-center gap-2 rounded-lg border border-gray-300 bg-white p-1.5 shadow-sm transition focus-within:border-gray-900 focus-within:ring-2 focus-within:ring-gray-900/10"
     >
       <FiSearch
         aria-hidden="true"
@@ -44,15 +54,23 @@ export default function SearchField({ setSearchResults }: SearchFieldTypes) {
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Search products..."
         aria-label="Search products"
+        disabled={loading}
         className="h-11 min-w-0 flex-1 border-0 bg-transparent px-2 text-sm text-gray-900 outline-none placeholder:text-gray-400"
       />
 
       <button
         type="submit"
-        disabled={!query.trim()}
-        className="inline-flex h-11 shrink-0 items-center justify-center rounded-md bg-black px-6 text-sm font-medium text-white transition-colors hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-40"
+        disabled={!query.trim() || loading}
+        className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-black px-6 text-sm font-medium text-white transition-colors hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-40"
       >
-        Search
+        {loading ? (
+          <>
+            <AiOutlineLoading3Quarters className="animate-spin text-base" />
+            Searching...
+          </>
+        ) : (
+          'Search'
+        )}
       </button>
     </form>
   );
