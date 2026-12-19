@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
-import type { DeliveryDetails } from "@/types/cart";
+import { DeliveryDetails } from "@/clientTypes/itemTypes";
+import React, { useState, type ReactNode } from "react";
+
 
 const accraDestinations = [
   "Airport Residential Area",
@@ -44,7 +45,7 @@ export default function DeliveryDetailsForm({ onSubmit, children }: Props) {
     setDetails((current) => ({ ...current, [field]: value }));
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: React.ChangeEvent) => {
     event.preventDefault();
     onSubmit(details);
   };
